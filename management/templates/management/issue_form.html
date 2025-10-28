@@ -1,0 +1,12 @@
+{% extends 'management/base.html' %}
+{% block content %}
+<h2>Issue Book</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="Issue">
+</form>
+
+<a href="{% url 'issued_books' %}">View Issued Books</a>
+{% endblock %}
